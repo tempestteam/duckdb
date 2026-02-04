@@ -24,10 +24,16 @@ RUN git clone --depth 1 --branch ${DUCKDB_VERSION} https://github.com/duckdb/duc
 WORKDIR /duckdb
 
 # Build DuckDB CLI only (minimal build, no shell, no tests)
-# GEN=ninja uses ninja for faster builds
-# BUILD_SHELL=0 skips the shell extension
-# BUILD_UNITTESTS=0 skips test compilation
-RUN GEN=ninja BUILD_SHELL=0 BUILD_UNITTESTS=0 make release
+# Uses all available CPU cores for parallel compilation
+RUN mkdir -p build/release && cd build/release && \
+    cmake -G Ninja \
+      -DCMAKE_BUILD_TYPE=Release \
+      -DBUILD_SHELL=0 \
+      -DBUILD_UNITTESTS=0 \
+      -DENABLE_SANITIZER=FALSE \
+      -DENABLE_UBSAN=0 \
+      ../.. && \
+    ninja -j$(nproc)
 
 # Verify the binary works
 RUN ./build/release/duckdb --version
