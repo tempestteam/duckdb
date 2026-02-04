@@ -19,7 +19,7 @@ RUN apk add --no-cache libstdc++
 ## Available Tags
 
 - `latest` - Latest build from main branch (currently DuckDB v1.4.4)
-- `v1.4.4` - Specific DuckDB version
+- `1.4.4`, `1.4` - Specific DuckDB version (semver without `v` prefix)
 
 ## Building a New Version
 
