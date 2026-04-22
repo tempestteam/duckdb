@@ -6,7 +6,7 @@
 # Usage:
 #   COPY --from=ghcr.io/tempestteam/duckdb:latest /usr/local/bin/duckdb /usr/local/bin/duckdb
 
-FROM alpine:3.23.3 AS builder
+FROM alpine:3.23.4 AS builder
 
 # Install build dependencies
 RUN apk add --no-cache \
@@ -38,7 +38,7 @@ RUN mkdir -p build/release && cd build/release && \
 RUN ./build/release/duckdb --version
 
 # Final minimal image with just the binary
-FROM alpine:3.23.3
+FROM alpine:3.23.4
 
 # Runtime dependency for C++ stdlib
 RUN apk add --no-cache libstdc++
